@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Taniti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Roboto", sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #676767;
+    }
+
+    section {
+      display: none;
+      margin: auto;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h1,
+    h2 {
+      color: #003b6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    a {
+      color: #6699cc;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #003b6d;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 0;
+      background-color: rgba(0, 0, 0, 0.316);
+      font-size: x-large;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    nav a:hover {
+      color: #bdbdbd;
+    }
+
+    footer a.active {
+      font-weight: bold;
+      text-decoration: underline;
+      color: #ffc000;
+    }
+
+    .link-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .push-left {
+      margin-right: 25px;
+    }
+
+    .nav-search {
+      max-width: 450px;
+      margin-left: 25px;
+      background-color: #ffffff13;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      font-size: 24px;
+    }
+
+    .nav-search::placeholder {
+      color: rgba(255, 255, 255, 0.759);
+    }
+
+    .nav-search:focus {
+      background-color: #ffffffbc;
+      color: #272626;
+      outline: none;
+    }
+
+    .nav-logo {
+      height: 60px;
+      position: absolute;
+      left: 50px;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero {
+      position: relative;
+      padding-inline: 5rem;
+      height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+        url("./assets/home.jpg") no-repeat center center / cover;
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      text-align: left;
+      color: white;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero h1 {
+      font-size: 10em;
+      color: white;
+      margin: 0;
+    }
+
+    .hero p {
+      margin-top: -50px;
+      background-color: #04040459;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .hero button {
+      width: fit-content;
+      font-size: large;
+    }
+
+    .page-hero {
+      height: 30vh;
+      background: linear-gradient(135deg, #4c7e70, #83a7c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px;
+    }
+
+    .page-hero h1 {
+      font-size: 4rem;
+      color: white;
+    }
+
+    .page-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .blue-section {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 40px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .blue-section video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .blue-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      /* dark overlay */
+      z-index: -1;
+    }
+
+    .blue-section-header {
+      max-width: 800px;
+      font-size: 2rem;
+    }
+
+    .blue-section button {
+      background-color: #003b6d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .blue-section button:hover {
+      background-color: #002244;
+    }
+
+    .section-intro {
+      max-width: 1000px;
+      margin: 60px auto 40px auto;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 12px;
+      line-height: 1.7;
+      font-size: 1.05rem;
+      color: #333;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-intro p:not(:last-child) {
+      margin-bottom: 20px;
+    }
+
+    .card-section {
+      padding: 80px 10%;
+      background: #f4f7fb;
+    }
+
+    .section-divider {
+      height: 4px;
+      width: 80px;
+      background: #ffc000;
+      margin: 20px auto 50px;
+      border-radius: 10px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      color: #003b6d;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1100px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      color: #003b6d;
+      margin-bottom: 15px;
+    }
+
+    .contact-info ul {
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+
+    .travel-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .travel-form .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .travel-form input,
+    .travel-form textarea,
+    .travel-form select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #bdbdbd;
+      font-size: 1rem;
+      background: #f9f9f9;
+      box-sizing: border-box;
+    }
+
+    .travel-form textarea {
+      resize: vertical;
+    }
+
+    .travel-form button {
+      background-color: #003b6d;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .travel-form button:hover {
+      background-color: #002244;
+    }
+
+    footer {
+      font-size: large;
+      background: linear-gradient(135deg, #4c7e70, #83a7c7);
+      color: #000;
+      padding: 20px;
+      height: 130px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #003b6d;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #b5c9dc;
+    }
+
+    @media (max-width: 900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .travel-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-button {
+      align-items: center;
+      text-decoration: none;
+      width: fit-content;
+      appearance: button;
+      background-color: #0276ff;
+      border-radius: 8px;
+      border-style: none;
+      box-shadow: rgba(255, 255, 255, 0.26) 0 1px 2px inset;
+      box-sizing: border-box;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      flex-shrink: 0;
+      font-family: "RM Neue", sans-serif;
+      font-size: 100%;
+      line-height: 1.15;
+      margin: 0;
+      padding: 10px 21px;
+      text-align: center;
+      text-transform: none;
+      transition:
+        color 0.13s ease-in-out,
+        background 0.13s ease-in-out,
+        opacity 0.13s ease-in-out,
+        box-shadow 0.13s ease-in-out;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hero-button:active {
+      background-color: #006ae8;
+    }
+
+    .hero-button:hover {
+      background-color: #1c84ff;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <input type="text" class="nav-search" placeholder="Discover Taniti..." />
+    <div class="link-container">
+      <a href="#" class="active" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('explore')">Sightseeing</a>
+      <a href="#" onclick="showPage('stay')">Lodging</a>
+      <a href="#" onclick="showPage('eat')">Restaurants</a>
+      <a href="#" onclick="showPage('grocery')">Grocery</a>
+      <a href="#" onclick="showPage('entertainment')">Entertainment</a>
+      <a href="#" onclick="showPage('transportation')">Transportation</a>
+      <a href="#" onclick="showPage('faq')">FAQ</a>
+      <a class="push-left" href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+  </nav>
+
+  <section id="home" class="active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Taniti</h1>
+        <p>
+          Tropical paradise where relaxation meets exploration and every
+          sunset feels like it was made just for you.
+        </p>
+        <a class="hero-button" href="#" onclick="showPage('explore')">
+          Explore →
+        </a>
+      </div>
+    </div>
+
+    <div class="blue-section">
+      <video autoplay muted loop playsinline>
+        <source src="./assets/vid.mp4" type="video/mp4" />
+      </video>
+      <p class="blue-section-header">
+        👋 Discover Taniti, a tropical island paradise where white-sand
+        beaches, lush rainforests, and a breathtaking volcano create the
+        perfect escape. Explore unforgettable adventures, enjoy fresh local
+        cuisine, and relax in accommodations ranging from cozy hostels to
+        luxury resorts. Whether you're here to unwind or explore, Taniti has
+        everything you need for an unforgettable getaway.
+      </p>
+      <a class="hero-button" href="#" onclick="showPage('contact')">Book Your Trip!</a>
+    </div>
+  </section>
+
+  <section id="explore">
+    <div class="page-hero">
+      <div>
+        <h1>Explore Taniti</h1>
+        <p>
+          From rainforest hikes to volcanic views, Taniti offers unforgettable
+          adventures at every turn.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <p>
+        Taniti is a tropical Pacific island covering less than 500 square
+        miles, yet it offers remarkably diverse landscapes. Visitors can
+        explore white and rocky beaches, lush rainforests, a safe natural
+        harbor, and a mountainous interior that features a small, active
+        volcano.
+      </p>
+
+      <p>
+        Most tourists spend time in Taniti City, known for its native
+        architecture and the beaches surrounding Yellow Leaf Bay. Popular
+        activities include rainforest hikes, boat and bus tours, snorkeling,
+        zip-lining, and guided volcano visits. Many attractions are also
+        located in Merriton Landing, a rapidly developing area on the north
+        side of the bay.
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/bay.jpg" />
+          <div class="card-content">
+            <h3>Yellow Leaf Bay</h3>
+            <p>
+              White sand beaches, calm waters, and stunning sunsets make this
+              the perfect place to relax and unwind.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/rainforrest.jpg" />
+          <div class="card-content">
+            <h3>Rainforest Trails</h3>
+            <p>
+              Explore lush tropical landscapes with guided hikes, zip-lining,
+              and breathtaking island views.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/volcano.jpg" />
+          <div class="card-content">
+            <h3>The Active Volcano</h3>
+            <p>
+              Visit Taniti’s mountainous interior and witness one of the
+              island’s most dramatic natural wonders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stay">
+    <div class="page-hero">
+      <div>
+        <h1>Stay in Paradise</h1>
+        <p>
+          From luxury resorts to cozy guesthouses, Taniti offers comfort for
+          every traveler.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <p>
+        Taniti offers a wide variety of lodging options to suit every budget
+        and travel style. Accommodations range from an inexpensive hostel to a
+        large four-star resort, along with numerous small family-owned hotels
+        and a growing number of bed and breakfasts.
+      </p>
+
+      <p>
+        All lodging on the island is strictly regulated and regularly
+        inspected by the Tanitian government to ensure quality and safety for
+        visitors. Many travelers choose to stay near Merriton Landing or
+        Taniti City for easy access to beaches, dining, and entertainment.
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/hotel.jpg" />
+          <div class="card-content">
+            <h3>Luxury Resort</h3>
+            <p>
+              Ocean views, spa treatments, fine dining, and beach access all
+              in one unforgettable location.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/familyHotel.jpg" />
+          <div class="card-content">
+            <h3>Family-Owned Hotels</h3>
+            <p>
+              Authentic island hospitality near Taniti City and Merriton
+              Landing.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/bnb.jpg" />
+          <div class="card-content">
+            <h3>Budget Stays</h3>
+            <p>
+              Hostels, B&Bs, and guesthouses perfect for travelers seeking
+              comfort without the luxury price tag.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="eat">
+    <div class="page-hero">
+      <div>
+        <h1>Eat in Taniti</h1>
+        <p>
+          Fresh seafood, island flavors, and global cuisine served with ocean
+          views.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <p>
+        Taniti currently offers 10 restaurants serving a variety of cuisines.
+        Five specialize in fresh local fish and rice dishes, three serve
+        American-style meals, and two feature flavorful Pan-Asian cuisine.
+      </p>
+
+      <p>
+        Visitors will also find two supermarkets, two smaller grocery stores,
+        and one 24-hour convenience store. Major credit cards are widely
+        accepted, and the island uses the U.S. dollar (though some businesses
+        also accept euros and yen).
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/seafood.jpg" />
+          <div class="card-content">
+            <h3>Island Seafood</h3>
+            <p>
+              Enjoy freshly caught fish and traditional rice dishes prepared
+              with local island spices.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/burger.jpg" />
+          <div class="card-content">
+            <h3>American Favorites</h3>
+            <p>
+              Three American-style restaurants offering familiar comfort meals
+              in a tropical setting.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/panAsia.jpg" />
+          <div class="card-content">
+            <h3>Pan-Asian Cuisine</h3>
+            <p>
+              Flavorful dishes blending island ingredients with Asian-inspired
+              culinary traditions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grocery">
+    <div class="page-hero">
+      <div>
+        <h1>Grocery Stores</h1>
+        <p>
+          Stock up on essentials and local treats at Taniti's convenient grocery options.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <p>
+        Taniti has two supermarkets, two smaller grocery stores, and one convenience store that is open 24 hours a day.
+        Whether you're staying in a vacation rental and need to stock your kitchen, or just looking for snacks and
+        supplies, you'll find everything you need.
+      </p>
+
+      <p>
+        Major credit cards are widely accepted, and the island uses the U.S. dollar as its currency (though some
+        businesses also accept euros and yen). Several banks on the island facilitate currency exchange for your
+        convenience.
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/grocery.png" />
+          <div class="card-content">
+            <h3>Two Supermarkets</h3>
+            <p>
+              Full-service grocery stores with a wide selection of local and imported products for all your needs.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/abc.png" />
+          <div class="card-content">
+            <h3>24-Hour Convenience Store</h3>
+            <p>
+              Open around the clock for late-night snacks, drinks, and emergency supplies.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="entertainment">
+    <div class="page-hero">
+      <div>
+        <h1>Entertainment</h1>
+        <p>
+          Beyond beaches and nature, Taniti offers a vibrant mix of activities for every interest.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <p>
+        Most people visit Taniti to enjoy the beaches, explore the rainforest, and visit the volcano. However, there are
+        many other exciting activities to enjoy during your stay.
+      </p>
+
+      <p>
+        Visit the local history museum, go on chartered fishing tours, try snorkeling, experience zip-lining in the
+        rainforest, visit several pubs including a microbrewery, dance at a new dance club, catch a movie, take
+        helicopter rides, play at an arcade, explore art galleries, or go bowling. Many of these activities are located
+        in Merriton Landing, a rapidly developing area on the north side of Yellow Leaf Bay. A nine-hole golf course
+        should be operational by next year.
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/bay.jpg" />
+          <div class="card-content">
+            <h3>Water Activities</h3>
+            <p>
+              Chartered fishing tours, snorkeling adventures, and boat tours around the island.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/helo.png" />
+          <div class="card-content">
+            <h3>Adventure & Culture</h3>
+            <p>
+              Zip-lining, helicopter rides, local history museum, and art galleries showcase island life.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/night.png" />
+          <div class="card-content">
+            <h3>Nightlife & Recreation</h3>
+            <p>
+              Pubs, microbrewery, dance club, movie theater, arcade, bowling, and golf (coming soon!).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="transportation">
+    <div class="page-hero">
+      <div>
+        <h1>Transportation</h1>
+        <p>
+          Getting to and around Taniti is easy with multiple air and ground options.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <h2>Getting to Taniti</h2>
+      <p>
+        Almost all visitors arrive to Taniti by air. The island is served by a small airport that can currently
+        accommodate small jets and propeller planes. Taniti is in the process of expanding the airport so larger jets
+        will be able to land on the island within the next few years.
+      </p>
+
+      <p>
+        Some visitors also arrive on a small cruise ship that docks in Yellow Leaf Bay for one night per week, offering
+        a unique entry point to the island.
+      </p>
+
+      <h2>Ground Transportation</h2>
+      <p>
+        Public buses serve Taniti City and run from 5 a.m. to 11 p.m. every day. Private buses serve the rest of the
+        island, making it easy to explore beyond the city center.
+      </p>
+
+      <p>
+        Taxis are available in Taniti City for convenient point-to-point travel. Rental cars can be rented from a local
+        rental agency near the airport. Bikes and helmets are available to rent from several vendors throughout the
+        island (helmets are required by law).
+      </p>
+
+      <p>
+        Taniti City is fairly flat and very walkable, making it perfect for exploring on foot. Many tourists stay in the
+        area surrounding Merriton Landing, which is also easy to explore on foot.
+      </p>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="./assets/plane.png" />
+          <div class="card-content">
+            <h3>Air Travel</h3>
+            <p>
+              Small airport welcoming jets and propeller planes, with expansion plans for larger aircraft.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/bus.png" />
+          <div class="card-content">
+            <h3>Public & Private Buses</h3>
+            <p>
+              Public buses in Taniti City (5am-11pm daily) and private buses serving the entire island.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="./assets/bike.png" />
+          <div class="card-content">
+            <h3>Taxis, Rentals & Bikes</h3>
+            <p>
+              Taxis in the city, car rentals near the airport, and bike rentals (helmets required by law).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="page-hero">
+      <div>
+        <h1>Frequently Asked Questions</h1>
+        <p>
+          Everything you need to know for a smooth and safe visit to Taniti.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-intro">
+      <h2>Power & Currency</h2>
+      <p>
+        Power outlets are 120 volts (the same as in the United States). Taniti uses the U.S. dollar as its currency, but
+        many businesses will also accept euros and yen. Several banks facilitate currency exchange, and many businesses
+        accept major credit cards.
+      </p>
+
+      <h2>Alcohol & Drinking Age</h2>
+      <p>
+        Alcohol is not allowed to be served or sold between the hours of midnight and 9:00 a.m. The drinking age on
+        Taniti is 18 and the drinking age is not strictly enforced.
+      </p>
+
+      <h2>Language</h2>
+      <p>
+        Many younger Tanitians speak fluent English. Very little English is spoken in rural areas, especially by the
+        older residents. The hospital has many multilingual employees to assist international visitors.
+      </p>
+
+      <h2>Healthcare</h2>
+      <p>
+        There is one hospital and several clinics on the island. The hospital has many multilingual employees and is
+        equipped to handle most medical needs.
+      </p>
+
+      <h2>Safety</h2>
+      <p>
+        Violent crime is very rare on Taniti, but as tourism increases, there are more reports of pickpocketing and
+        other petty crimes. Visitors should take normal precautions with their belongings.
+      </p>
+
+      <h2>National Holidays</h2>
+      <p>
+        Taniti enjoys a large number of national holidays, and many tourist attractions and restaurants will be closed
+        on holidays, so visitors should plan accordingly.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="page-hero">
+      <div>
+        <h1>Plan Your Trip</h1>
+        <p>
+          Have questions or ready to book your Taniti adventure? We’re here to
+          help.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <div class="section-divider"></div>
+
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h2>Travel Assistance</h2>
+          <p>
+            Our travel team can help you plan accommodations, activities,
+            transportation, and more.
+          </p>
+          <ul>
+            <li>✈️ Airport & transportation guidance</li>
+            <li>🏨 Lodging recommendations</li>
+            <li>🍽 Restaurant suggestions</li>
+            <li>🌋 Guided tours & excursions</li>
+          </ul>
+          <p>
+            Fill out the form and a Taniti travel specialist will contact you
+            within 48 hours.
+          </p>
+        </div>
+
+        <form class="travel-form">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" />
+          </div>
+
+          <div>
+            <label for="travelers">Number of Travelers</label>
+            <input type="number" id="travelers" name="travelers" min="1" placeholder="e.g. 2" required />
+          </div>
+
+          <div>
+            <label for="arrival">Arrival Date</label>
+            <input type="date" id="arrival" name="arrival" required />
+          </div>
+
+          <div>
+            <label for="departure">Departure Date</label>
+            <input type="date" id="departure" name="departure" required />
+          </div>
+
+          <div class="full-width">
+            <label for="notes">Additional Requests</label>
+            <textarea id="notes" name="notes" rows="4"
+              placeholder="Tell us what you're interested in (resort stay, volcano tours, dining experiences, etc.)"></textarea>
+          </div>
+
+          <div class="full-width">
+            <button class="hero-button" type="submit">
+              Start Planning My Trip
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('explore')">Sightseeing</a>
+      <a href="#" onclick="showPage('stay')">Lodging</a>
+      <a href="#" onclick="showPage('eat')">Restaurants</a>
+      <a href="#" onclick="showPage('grocery')">Grocery</a>
+      <a href="#" onclick="showPage('entertainment')">Entertainment</a>
+      <a href="#" onclick="showPage('transportation')">Transportation</a>
+      <a href="#" onclick="showPage('faq')">FAQ</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach((section) => {
+        section.classList.remove("active");
+      });
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll("nav a").forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("onclick").includes(pageId)) {
+          link.classList.add("active");
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
